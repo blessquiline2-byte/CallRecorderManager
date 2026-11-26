@@ -1,0 +1,50 @@
+@import './app/features/login/login-page.css';
+@import './app/layout/authenticated-layout.css';
+@import './app/features/recordings/recordings-page.css';
+@import './app/features/recording-detail/recording-detail-page.css';
+
+:root {
+  --dv-ink: #07172b;
+  --dv-ink-soft: #102b46;
+  --dv-aqua: #73dce0;
+  --dv-cyan: #3ab8c8;
+  --dv-muted: #9db3c7;
+  --dv-glass-border: rgba(255, 255, 255, .58);
+  --dv-glass-surface: rgba(246, 251, 255, .9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: #f4f8ff;
+  background: radial-gradient(ellipse at 9% 16%, rgba(12, 72, 113, .38), transparent 36%),
+    radial-gradient(ellipse at 92% 84%, rgba(13, 118, 148, .22), transparent 34%), #07172b;
+}
+
+h2 {
+  margin: 0 0 24px;
+  font-weight: 600;
+  color: #f4f8ff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dv-aqua);
+  outline-offset: 3px;
+}
+
+.detail-page .map-container .ol-control button {
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 8px;
+  color: #eaf8ff;
+  background: rgba(7, 23, 43, .82);
+  backdrop-filter: blur(12px);
+}
+
+.detail-page .map-container .ol-control button:hover,
+.detail-page .map-container .ol-control button:focus-visible {
+  background: #087c99;
+}

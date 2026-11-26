@@ -1,0 +1,49 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: recording-manager
+
+  datasource:
+    url: "${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/recording_manager}"
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+# Media storage configuration
+app:
+  media:
+    storage-path: ./media-files
+    max-file-size: 52428800
+    allowed-formats: mp3,wav,m4a,ogg
+
+# JWT configuration
+jwt:
+  secret: "${JWT_SECRET:DataVoiceRecordingManagerSecretKeyForJWTTokenGeneration2024MustBeAtLeast256Bits}"
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    org.datavoice.recordingmanager: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: DEBUG
